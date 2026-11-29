@@ -161,8 +161,8 @@ Rank an in-page search field the same way the palette ranks, including
 highlighting:
 
 ```tsx
-import { matchText } from "@system-b90/command-palette/core";
-import { HighlightedText } from "@system-b90/command-palette";
+import { matchText } from "@ramot-systems-inc/command-palette/core";
+import { HighlightedText } from "@ramot-systems-inc/command-palette";
 
 const results = useMemo(
     () =>
@@ -189,7 +189,7 @@ The registry is a plain class with no React dependency, so command sets can be
 tested directly:
 
 ```ts
-import { CommandRegistry, rankCommands, RecentsStore } from "@system-b90/command-palette/core";
+import { CommandRegistry, rankCommands, RecentsStore } from "@ramot-systems-inc/command-palette/core";
 
 const registry = new CommandRegistry();
 registry.register("schedule", buildScheduleCommands(deps));

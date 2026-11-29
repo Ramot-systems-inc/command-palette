@@ -1,4 +1,4 @@
-# `@system-b90/command-palette`
+# `@ramot-systems-inc/command-palette`
 
 A VSCode-style command palette for MUI apps: a contribution registry, a fuzzy
 matcher with per-character match highlighting, recency-aware ranking, and an
@@ -15,8 +15,15 @@ accessibility, recipes and the generated API reference. Source in `docs/`.
 
 ## Install
 
+Published to GitHub Packages. Route the scope there in `.npmrc` (token needs `read:packages`):
+
+```ini
+@ramot-systems-inc:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
 ```sh
-npm install @system-b90/command-palette
+npm install @ramot-systems-inc/command-palette
 ```
 
 Peer dependencies: `react` 18 or 19, `@mui/material` 7, `@mui/icons-material` 7.
@@ -26,8 +33,8 @@ Peer dependencies: `react` 18 or 19, `@mui/material` 7, `@mui/icons-material` 7.
 ```tsx
 // 1. Mount the provider once, above every component that contributes commands,
 //    with the language you want.
-import { CommandPaletteProvider } from "@system-b90/command-palette";
-import { EN_LABELS } from "@system-b90/command-palette/en";
+import { CommandPaletteProvider } from "@ramot-systems-inc/command-palette";
+import { EN_LABELS } from "@ramot-systems-inc/command-palette/en";
 
 <CommandPaletteProvider labels={EN_LABELS} storageNamespace="my-app">
     {children}
@@ -36,7 +43,7 @@ import { EN_LABELS } from "@system-b90/command-palette/en";
 
 ```tsx
 // 2. Contribute commands from wherever the action can actually be performed.
-import { useCommands } from "@system-b90/command-palette";
+import { useCommands } from "@ramot-systems-inc/command-palette";
 
 const commands = useMemo(
     () => [
@@ -69,8 +76,8 @@ const { open } = useCommandPalette();
 Two tables ship, each behind its own subpath:
 
 ```tsx
-import { EN_LABELS } from "@system-b90/command-palette/en";
-import { HE_LABELS } from "@system-b90/command-palette/he";
+import { EN_LABELS } from "@ramot-systems-inc/command-palette/en";
+import { HE_LABELS } from "@ramot-systems-inc/command-palette/he";
 ```
 
 Pick one and pass it as `labels`. **Only the one you import is baked into the
@@ -83,8 +90,8 @@ would ship both.
 Re-word individual strings without restating the table:
 
 ```tsx
-import { withLabelOverrides } from "@system-b90/command-palette";
-import { HE_LABELS } from "@system-b90/command-palette/he";
+import { withLabelOverrides } from "@ramot-systems-inc/command-palette";
+import { HE_LABELS } from "@ramot-systems-inc/command-palette/he";
 
 const LABELS = withLabelOverrides(HE_LABELS, { recents: "בשימוש תדיר" });
 
@@ -119,7 +126,7 @@ window listener.
 
 ## Headless use
 
-`@system-b90/command-palette/core` exposes the React-free half — registry,
+`@ramot-systems-inc/command-palette/core` exposes the React-free half — registry,
 matcher, ranking, recents, prefix parsing — for hosts that want the machinery
 without the dialog (an in-page search field that should rank identically, say).
 

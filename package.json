@@ -1,16 +1,14 @@
 {
-    "name": "@system-b90/command-palette",
+    "name": "@ramot-systems-inc/command-palette",
     "version": "1.0.1",
     "description": "VSCode-style command palette for MUI apps: contribution registry, fuzzy matcher, recents ranking, and an accessible RTL-aware dialog",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/System-B90/command-palette.git"
+        "url": "git+https://github.com/Ramot-systems-inc/command-palette.git"
     },
     "publishConfig": {
-        "registry": "https://registry.npmjs.org",
-        "access": "public",
-        "provenance": true
+        "registry": "https://npm.pkg.github.com"
     },
     "type": "module",
     "sideEffects": false,

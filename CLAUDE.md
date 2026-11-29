@@ -8,7 +8,7 @@ This file covers what's specific to command-palette.
 ## What command-palette is
 
 The shared VSCode-style command palette, published as
-`@system-b90/command-palette` to npm. Consumed by host apps.
+`@ramot-systems-inc/command-palette` to npm. Consumed by host apps.
 
 ## The one rule
 

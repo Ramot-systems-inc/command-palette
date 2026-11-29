@@ -5,7 +5,7 @@ import type { CommandPaletteLabels } from "@/types.js";
  * in this file may import `./en.js` or `./he.js`.
  *
  * That is the whole trick behind "one language per build": each table is its own
- * module behind its own package subpath (`@system-b90/command-palette/en`,
+ * module behind its own package subpath (`@ramot-systems-inc/command-palette/en`,
  * `…/he`), the package is `sideEffects: false`, and the palette itself never
  * references either. A host that imports `EN_LABELS` therefore gives its bundler
  * no path by which the Hebrew strings could be reached, and vice versa. A single
@@ -27,8 +27,8 @@ export type PartialCommandPaletteLabels = {
  * string ("Type a command or jump to a class…") without restating the rest.
  *
  * ```ts
- * import { EN_LABELS } from "@system-b90/command-palette/en";
- * import { withLabelOverrides } from "@system-b90/command-palette";
+ * import { EN_LABELS } from "@ramot-systems-inc/command-palette/en";
+ * import { withLabelOverrides } from "@ramot-systems-inc/command-palette";
  *
  * const LABELS = withLabelOverrides(EN_LABELS, { recents: "Frequent" });
  * ```

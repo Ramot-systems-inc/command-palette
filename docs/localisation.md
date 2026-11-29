@@ -3,8 +3,8 @@
 ## Two tables ship
 
 ```tsx
-import { EN_LABELS } from "@system-b90/command-palette/en";
-import { HE_LABELS } from "@system-b90/command-palette/he";
+import { EN_LABELS } from "@ramot-systems-inc/command-palette/en";
+import { HE_LABELS } from "@ramot-systems-inc/command-palette/he";
 ```
 
 Pick one, pass it as `labels`, done:
@@ -27,7 +27,7 @@ in your output.
 
 ```mermaid
 flowchart LR
-    App[Your app] --> Entry["@system-b90/command-palette"]
+    App[Your app] --> Entry["@ramot-systems-inc/command-palette"]
     App --> HE["…/he — HE_LABELS"]
     Entry --> P[CommandPaletteProvider]
     P -.->|labels prop, at runtime| HE
@@ -58,8 +58,8 @@ table.
 re-word a string without restating the rest:
 
 ```tsx
-import { withLabelOverrides } from "@system-b90/command-palette";
-import { EN_LABELS } from "@system-b90/command-palette/en";
+import { withLabelOverrides } from "@ramot-systems-inc/command-palette";
+import { EN_LABELS } from "@ramot-systems-inc/command-palette/en";
 
 const LABELS = withLabelOverrides(EN_LABELS, {
     placeholder: "Search students, courses or actions…",
@@ -76,7 +76,7 @@ scope, or memoise it — it must be referentially stable.
 There is nothing to register. A locale is just a `CommandPaletteLabels` object:
 
 ```tsx title="src/i18n/palette-labels.ts"
-import type { CommandPaletteLabels } from "@system-b90/command-palette";
+import type { CommandPaletteLabels } from "@ramot-systems-inc/command-palette";
 
 export const AR_LABELS: CommandPaletteLabels = {
     placeholder: "اكتب أمرًا أو ابحث…",
@@ -98,8 +98,8 @@ Some apps let the user change language without a reload. That works — `labels`
 is an ordinary prop — but you are then knowingly shipping both tables:
 
 ```tsx
-import { EN_LABELS } from "@system-b90/command-palette/en";
-import { HE_LABELS } from "@system-b90/command-palette/he";
+import { EN_LABELS } from "@ramot-systems-inc/command-palette/en";
+import { HE_LABELS } from "@ramot-systems-inc/command-palette/he";
 
 const { locale } = useLocale();
 const labels = useMemo(() => (locale === "he" ? HE_LABELS : EN_LABELS), [locale]);
