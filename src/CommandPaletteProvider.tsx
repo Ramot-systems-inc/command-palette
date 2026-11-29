@@ -26,7 +26,7 @@ export type CommandPaletteProviderProps = {
      * Import one of the shipped tables and pass it:
      *
      * ```tsx
-     * import { HE_LABELS } from "@system-b90/command-palette/he";
+     * import { HE_LABELS } from "@ramot-systems-inc/command-palette/he";
      *
      * <CommandPaletteProvider labels={HE_LABELS}>
      * ```

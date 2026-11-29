@@ -3,7 +3,7 @@
 ## 1. Install
 
 ```sh
-npm install @system-b90/command-palette
+npm install @ramot-systems-inc/command-palette
 ```
 
 !!! note "Peer dependencies"
@@ -20,8 +20,8 @@ every component which might contribute a command is inside it — the root layou
 is usually right.
 
 ```tsx title="app/layout.tsx"
-import { CommandPaletteProvider } from "@system-b90/command-palette";
-import { EN_LABELS } from "@system-b90/command-palette/en";
+import { CommandPaletteProvider } from "@ramot-systems-inc/command-palette";
+import { EN_LABELS } from "@ramot-systems-inc/command-palette/en";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (
@@ -58,7 +58,7 @@ dialog's `setOpen`.
 
 ```tsx title="app/schedule/page.tsx"
 "use client";
-import { useCommands } from "@system-b90/command-palette";
+import { useCommands } from "@ramot-systems-inc/command-palette";
 import AddIcon from "@mui/icons-material/Add";
 
 export function SchedulePage() {
@@ -104,7 +104,7 @@ Not everyone knows the keyboard shortcut exists. `useCommandPalette` gives you
 imperative control:
 
 ```tsx
-import { useCommandPalette } from "@system-b90/command-palette";
+import { useCommandPalette } from "@ramot-systems-inc/command-palette";
 
 function CommandPaletteButton() {
     const { open } = useCommandPalette();

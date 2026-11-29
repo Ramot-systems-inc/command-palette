@@ -1,7 +1,7 @@
 /**
  * The React-free half of the palette: the contribution registry, the matcher,
  * ranking, recents and prefix parsing. Importable on its own
- * (`@system-b90/command-palette/core`) by hosts that want the machinery
+ * (`@ramot-systems-inc/command-palette/core`) by hosts that want the machinery
  * without the dialog — a headless surface, a server-side ranking pass, or an
  * in-page search field that should score results the same way.
  */

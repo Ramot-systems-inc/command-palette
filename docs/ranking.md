@@ -1,7 +1,7 @@
 # Ranking & Matching
 
 Everything on this page lives in `src/core/`, is free of React, and is
-importable on its own from `@system-b90/command-palette/core`.
+importable on its own from `@ramot-systems-inc/command-palette/core`.
 
 The pipeline, per keystroke:
 
@@ -159,7 +159,7 @@ Both the matcher and the ranking pipeline are exported, so an in-page search
 field can rank identically to the palette:
 
 ```ts
-import { matchText, normalizeText } from "@system-b90/command-palette/core";
+import { matchText, normalizeText } from "@ramot-systems-inc/command-palette/core";
 
 const hits = rooms
     .map((room) => ({ room, ...matchText(query, room.name) }))

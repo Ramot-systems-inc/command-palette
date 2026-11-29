@@ -1,6 +1,6 @@
 # Command Palette
 
-`@system-b90/command-palette` is a VSCode-style quick-open surface for MUI
+`@ramot-systems-inc/command-palette` is a VSCode-style quick-open surface for MUI
 applications: press ++ctrl+k++, type a few characters, hit ++enter++.
 
 It was built to be liftable from its first host app and is shared by several apps.
@@ -21,8 +21,8 @@ It was built to be liftable from its first host app and is shared by several app
 ## 60-second tour
 
 ```tsx
-import { CommandPaletteProvider, useCommands } from "@system-b90/command-palette";
-import { EN_LABELS } from "@system-b90/command-palette/en";
+import { CommandPaletteProvider, useCommands } from "@ramot-systems-inc/command-palette";
+import { EN_LABELS } from "@ramot-systems-inc/command-palette/en";
 
 // Once, in the layout.
 <CommandPaletteProvider labels={EN_LABELS} storageNamespace="my-app">

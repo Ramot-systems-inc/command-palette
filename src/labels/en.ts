@@ -3,7 +3,7 @@ import type { CommandPaletteLabels } from "@/types.js";
 /**
  * English copy.
  *
- * Its own module, reachable only through the `@system-b90/command-palette/en`
+ * Its own module, reachable only through the `@ramot-systems-inc/command-palette/en`
  * subpath, so an app that imports the Hebrew table never pulls these strings
  * into its bundle — see `src/labels/index.ts`.
  */
