@@ -1,11 +1,11 @@
 # The TypeDoc plugin regenerates `docs/api/` from the TSDoc comments in `src/` at
 # build time — that directory is generated, never edited by hand.
 site_name: Command Palette
-site_description: VSCode-style command palette for MUI apps — shared across System-B90 front-ends.
-site_url: https://system-b90.github.io/command-palette/
-repo_url: https://github.com/system-b90/command-palette
-repo_name: system-b90/command-palette
-copyright: Copyright &copy; 2026 System B90
+site_description: VSCode-style command palette for MUI apps — shared across Ramot Systems front-ends.
+site_url: https://ramot-systems-inc.github.io/command-palette/
+repo_url: https://github.com/Ramot-systems-inc/command-palette
+repo_name: Ramot-systems-inc/command-palette
+copyright: Copyright &copy; 2026 Ramot Systems Inc
 
 theme:
   name: material
