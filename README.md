@@ -9,7 +9,7 @@ Generic by construction — it imports only `react`, `@mui/material` and
 English and Hebrew copy ship with it; only the language you import is built
 into your bundle.
 
-📖 **Full documentation:** <https://system-b90.github.io/command-palette/> —
+📖 **Full documentation:** <https://ramot-systems-inc.github.io/command-palette/> —
 getting started, the command model, ranking internals, theming and RTL,
 accessibility, recipes and the generated API reference. Source in `docs/`.
 
