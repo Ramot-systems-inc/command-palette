@@ -1,8 +1,7 @@
 # CLAUDE.md — command-palette
 
-Org-wide conventions (repo list, Hive-org boundary, package scopes, git workflow, commit
-format, CI secrets) live in
-[Ramot-systems-inc/.github CLAUDE.md](https://github.com/Ramot-systems-inc/.github/blob/main/CLAUDE.md).
+Org-wide rules (commit format, hooks, CI runners, packages, security) live in the workspace
+[`CLAUDE.md`](../CLAUDE.md), loaded automatically when this repo is cloned there.
 This file covers what's specific to command-palette.
 
 ## What command-palette is
@@ -58,7 +57,5 @@ before "simplifying" the registry, the matcher or the locale split.
 
 ## Git
 
-Commit format: `Vibe-<PastTenseVerb> <description>` (e.g. `Vibe-Fixed`, `Vibe-Added`). No
-`feat:`/`fix:`/`chore:` prefixes. Changes that add no new feature may be
-committed and pushed directly to `main`/`master`; new features go on a feature branch + PR. Bump the package version deliberately before publishing — consumers pin
+Changes that add no new feature may be committed and pushed directly to `main`/`master`; new features go on a feature branch + PR. Bump the package version deliberately before publishing — consumers pin
 exact versions.
