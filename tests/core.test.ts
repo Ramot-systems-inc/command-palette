@@ -271,6 +271,34 @@ describe("matchesShortcut", () => {
         );
     });
 
+    test("falls back to physical letter keys on non-Latin layouts", () => {
+        const hebrew = event({ ctrlKey: true, key: "ז", code: "KeyZ" });
+        assert.equal(matchesShortcut(hebrew, ["Ctrl", "Z"]), true);
+        assert.equal(matchesShortcut(hebrew, ["Ctrl", "Y"]), false);
+        assert.equal(matchesShortcut(hebrew, ["Ctrl", "Shift", "Z"]), false);
+        const cyrillic = event({ metaKey: true, key: "н", code: "KeyY" });
+        assert.equal(matchesShortcut(cyrillic, ["Cmd", "y"]), true);
+    });
+
+    test("prefers the typed letter on remapped Latin layouts", () => {
+        const typedZ = event({ ctrlKey: true, key: "z", code: "KeyW" });
+        const typedW = event({ ctrlKey: true, key: "w", code: "KeyZ" });
+        assert.equal(matchesShortcut(typedZ, ["Ctrl", "Z"]), true);
+        assert.equal(matchesShortcut(typedW, ["Ctrl", "Z"]), false);
+    });
+
+    test("keeps the fallback out of composition and named keys", () => {
+        for (const key of ["Dead", "Process", "Unidentified", "ArrowLeft"]) {
+            assert.equal(
+                matchesShortcut(event({ key, code: "KeyZ" }), ["Z"]),
+                false,
+            );
+        }
+        const composing = event({ isComposing: true, key: "ז", code: "KeyZ" });
+        assert.equal(matchesShortcut(composing, ["Z"]), false);
+        assert.equal(matchesShortcut(event({ key: "ז" }), ["Z"]), false);
+    });
+
     test("rejects an extra modifier", () => {
         assert.equal(
             matchesShortcut(event({ ctrlKey: true, shiftKey: true, key: "z" }), [

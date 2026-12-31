@@ -36,5 +36,12 @@ export function matchesShortcut(
         if (event[modifier] !== modifiers.has(modifier)) return false;
     }
 
-    return event.key.toLowerCase() === key.toLowerCase();
+    const wanted = key.toLowerCase();
+    const actual = event.key.toLowerCase();
+    if (actual === wanted) return true;
+
+    // Respect the typed letter on layouts such as AZERTY. Only use the
+    // physical key when a different script hides a Latin shortcut.
+    if (event.isComposing || !/^[a-z]$/.test(wanted) || /^[a-z]$/.test(actual)) return false;
+    return /^.$/u.test(event.key) && event.code === `Key${wanted.toUpperCase()}`;
 }

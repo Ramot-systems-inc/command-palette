@@ -101,8 +101,10 @@ A display hint **and** a live binding. Declaring it is enough:
 The provider installs a single window-level `keydown` listener that matches
 every contributed shortcut. Recognised modifier tokens are `ctrl`/`control`,
 `shift`, `alt`/`option`, `meta`/`cmd`/`⌘`; the remaining token is the key,
-compared case-insensitively against `event.key`. Modifiers must match exactly —
-`["Ctrl", "Z"]` does not fire for ++ctrl+shift+z++.
+compared case-insensitively against `event.key`. For a single A–Z shortcut, a
+non-Latin character can match the physical key via `event.code`. A typed A–Z
+letter always takes priority, including on AZERTY. Modifiers must match
+exactly, so `["Ctrl", "Z"]` does not fire for ++ctrl+shift+z++.
 
 !!! note "Shortcuts do not fire while typing"
     The handler ignores the event when focus is in an `<input>` or `<textarea>`.
