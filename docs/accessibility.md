@@ -58,6 +58,11 @@ Either can be disabled: `hotkeys={{ quickOpen: false, commandMode: false }}`.
 The global handler for `Command.shortcut` ignores keydowns while focus is in an
 `<input>` or `<textarea>`, so a contributed shortcut cannot fire mid-typing.
 
+A letter shortcut follows the letter you type on a Latin layout. On a
+non-Latin layout it can also use the physical key. For example, ++ctrl+z++
+still works when the keyboard sends `ז` from `KeyZ`. The same modifiers are
+required on either layout.
+
 ## Focus management
 
 The dialog's own focus trap moves focus to the paper when its transition ends,
